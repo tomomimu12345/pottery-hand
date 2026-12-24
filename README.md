@@ -9,9 +9,9 @@ pull and trim the pot. The clay is an elastoplastic continuum simulated with the
 numbers (forces, gaps, speeds) and to judge it by measurable results (rim height from a fixed clay mass, wall
 thickness uniformity, failures).
 
-[![Video](https://img.youtube.com/vi/1OyIBERQpeo/maxresdefault.jpg)](https://www.youtube.com/watch?v=1OyIBERQpeo)
+[![Video](https://img.youtube.com/vi/NUMpKmZv6co/maxresdefault.jpg)](https://youtu.be/NUMpKmZv6co)
 
-Video: https://www.youtube.com/watch?v=1OyIBERQpeo
+Video: https://youtu.be/NUMpKmZv6co
 
 ## Results
 

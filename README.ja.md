@@ -8,9 +8,9 @@
 職人の柔らかい素材の扱いを多指ハンドで再現し、力、指の間隔、速さを数値で示して、器の縁の高さ、壁の厚さのそろい方、失敗の有無で評価することが目的である。
 Physical AI 応用2講座の最終課題である。
 
-[![動画](https://img.youtube.com/vi/1OyIBERQpeo/maxresdefault.jpg)](https://www.youtube.com/watch?v=1OyIBERQpeo)
+[![動画](https://img.youtube.com/vi/NUMpKmZv6co/maxresdefault.jpg)](https://youtu.be/NUMpKmZv6co)
 
-動画: https://www.youtube.com/watch?v=1OyIBERQpeo
+動画: https://youtu.be/NUMpKmZv6co
 
 ## 結果
 
