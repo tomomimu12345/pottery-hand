@@ -1,0 +1,254 @@
+{
+ "name": "full",
+ "seed": 0,
+ "clay": {
+  "start": "lump",
+  "radius": 0.046,
+  "height": 0.034,
+  "offset": 0.005,
+  "opened": {
+   "r_out": 0.04,
+   "r_in": 0.025,
+   "height": 0.06,
+   "floor": 0.01
+  },
+  "spacing": 0.00125,
+  "voxel": 0.0025,
+  "young": 300000.0,
+  "poisson": 0.4,
+  "yield_stress": 15600.0,
+  "tensile": 15600.0,
+  "density": 1950.0,
+  "viscosity": 0.0,
+  "wheel_adhesion": 200000.0
+ },
+ "wheel": {
+  "rpm": 90.0,
+  "radius": 0.115,
+  "top": 0.05,
+  "ramp": 0.3
+ },
+ "solver": {
+  "substeps": 12,
+  "fps": 60,
+  "iterations": 50,
+  "tolerance": 1e-05,
+  "force_every": 3,
+  "graph": true,
+  "cell_capacity": 6.0
+ },
+ "tools": "hands",
+ "mu": 0.05,
+ "sequence": [
+  "centre",
+  "seal",
+  "cone",
+  "open",
+  "rim",
+  "pull",
+  "rim",
+  "pull",
+  "rim",
+  "pull",
+  "rim",
+  "finish"
+ ],
+ "finish": {
+  "rim_trim": true,
+  "base_trim": true,
+  "revs": 1.5,
+  "rim_below": 0.002,
+  "base_h": 0.008,
+  "base_margin": 0.001
+ },
+ "control": "force",
+ "sensor": {
+  "mode": "tactile_wrist",
+  "noise_frac": 0.02,
+  "full_scale": 10.0,
+  "tau": 0.025,
+  "wrist_full_scale": 100.0,
+  "wrist_phases": [
+   "centre",
+   "cone"
+  ]
+ },
+ "hands": {
+  "centre_pitch": 0.02,
+  "centre_wrj2": 0.17,
+  "cone_fd": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "knuckle_fd": [
+   0.5,
+   -0.8660254,
+   0.0
+  ],
+  "knuckle_n": [
+   -0.8660254,
+   -0.5,
+   0.0
+  ],
+  "pull_order": [
+   [
+    "R"
+   ],
+   [
+    "L"
+   ]
+  ]
+ },
+ "centre": {
+  "mode": "position",
+  "r_target": 0.036,
+  "close_speed": 0.002,
+  "force": 35.0,
+  "gain": 0.0004,
+  "vmax": 0.004,
+  "tau_turns": 1.0,
+  "r_min": 0.026,
+  "com_tol": 0.001,
+  "com_z_min": 0.01,
+  "stop": "ecc",
+  "runout_tol": 0.001,
+  "t_min": 2.0,
+  "t_max": 20.0,
+  "hold": 2.0,
+  "release_speed": 0.002,
+  "release": 0.003,
+  "z_palm": 0.025,
+  "z_bottom": 0.002
+ },
+ "seal": {
+  "z_tip": 0.0008,
+  "standoff": 0.004,
+  "into_body": 0.001,
+  "force": 6.0,
+  "gain": 0.001,
+  "vmax": 0.003,
+  "hold": 1.0,
+  "t_max": 10.0
+ },
+ "knead": {
+  "cycles": 2,
+  "r_up": 0.034,
+  "hold_turns": 1.0,
+  "height": 0.04,
+  "force": 80.0,
+  "t_max": 15.0,
+  "t_up": 8.0
+ },
+ "cone": {
+  "height": 0.05,
+  "speed": 0.004,
+  "hold": 0.8,
+  "brace": true,
+  "force": 15.0,
+  "gain": 0.0003,
+  "vmax": 0.004,
+  "t_max": 6.0,
+  "l_clear": 0.1,
+  "side_brace": false,
+  "top_x": 0.02
+ },
+ "open": {
+  "floor": 0.01,
+  "d0": 0.0,
+  "e": 0.006,
+  "speed": 0.003,
+  "hold": 0.3,
+  "r_hole": 0.025,
+  "widen_speed": 0.0015,
+  "force": 20.0,
+  "gain": 0.001,
+  "vmax": 0.003,
+  "t_max": 45.0,
+  "widen_force": 20.0,
+  "widen_vmax": 0.0015,
+  "widen_t_max": 15.0,
+  "tilt": 0.25,
+  "e_hands": 0.008,
+  "plunge": "right",
+  "wait_h": 0.03,
+  "brace": true,
+  "brace_z": [
+   0.005,
+   0.04
+  ],
+  "brace_standoff": 0.012,
+  "brace_squeeze": 0.0,
+  "brace_speed": 0.004,
+  "brace_vmax": 0.0008,
+  "brace_t_max": 25.0
+ },
+ "pull": {
+  "gaps_mm": [
+   11.0,
+   8.0
+  ],
+  "rise": 0.0060964,
+  "rise_top": 0.1,
+  "close_time": 1.5,
+  "settle": 0.3,
+  "outer_lead": 0.003,
+  "outer": "pads",
+  "outer_lean": -0.8,
+  "outer_y": 0.015,
+  "slow_zone": 0.0,
+  "slow_rise": 0.003,
+  "release_zone": 0.02,
+  "taper": 0.0,
+  "force_n": [
+   10.0,
+   7.0
+  ],
+  "gain": 0.002,
+  "gap_vmax": 0.008,
+  "gap_close_vmax": 0.005,
+  "close_speed": 0.004,
+  "gap_min_mm": [
+   9.4428,
+   7.4092,
+   4.958
+  ],
+  "gap_max_mm": 20.0,
+  "release_frac": 0.2,
+  "t_close": 30.0,
+  "mid_gain": 0.0,
+  "mid_vmax": 0.002,
+  "sync_gap_mm": 0.0,
+  "sync_vmax": 0.03,
+  "sync_mode": "sym",
+  "sync_frac": 0.35,
+  "control": "gap",
+  "touch_n": 0.3,
+  "force_max_n": 15.0,
+  "lost_s": 1.0,
+  "back_off": 0.004,
+  "release_open": 0.0
+ },
+ "rim": {
+  "press": 0.0015,
+  "hold": 0.7,
+  "mode": "top",
+  "force": 3.0,
+  "gain": 0.002,
+  "vmax": 0.005,
+  "max_press": 0.003,
+  "t_press": 2.5,
+  "level": false,
+  "level_force": 20.0,
+  "level_turns": 6.0,
+  "level_descend_s": 3.0,
+  "level_below": 0.0005
+ },
+ "output": {
+  "dir": "out",
+  "snap_every": 4,
+  "render": true,
+  "video_every": 1,
+  "log_every": 30
+ }
+}

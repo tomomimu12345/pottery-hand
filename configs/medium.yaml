@@ -1,0 +1,5 @@
+# Medium setting: same episode, 1.75 mm particles, 3.5 mm grid. Used for the BO because the fast setting tolerates
+# larger pinch forces than the full one (an unpublished resolution check).
+base: full.yaml
+name: medium
+clay: {spacing: 0.00175, voxel: 0.0035}

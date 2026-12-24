@@ -1,0 +1,33 @@
+# Full episode: lump (on the axis by default, clay.offset) -> centring -> foot seal -> coning down -> opening (braced) -> three pull + rim pairs ->
+# finishing cuts, two Shadow Hands placed so they never pass through each other, 1.25 mm particles. The pulls command
+# the gap by position (pull.control gap): each pull closes to its own gap floor and rises at pull.rise. The clay flows
+# at its yield stress times the contact area (about 15 kPa x 300 mm2 = 4.5 N on the medium bench), so a pinch force
+# set-point is never reached and cannot set the wall; the taxels and wrist sensors only detect touch, cap the pinch
+# (15 N) and abort on lost contact. Floors and rise speed come from the medium pull bench (the unpublished development log, 12-17) and the
+# gap BO (results/bo_gap3/). Every key is documented in src/pottery_hand/config.py; the earlier scripted episode is
+# an unpublished earlier position-controlled configuration.
+name: full
+tools: hands
+control: force
+mu: 0.05
+clay:
+  start: lump
+  radius: 0.046
+  height: 0.034
+  offset: 0.0  # on the axis; 0.005 left a tilted top that the pulls magnified (the unpublished development log 12-18)
+  spacing: 0.00125
+  voxel: 0.0025
+  # 27 kPa uniaxial (Andrade 2010) as Newton's deviatoric cap: 27/sqrt(3); an unpublished clay compression check
+  yield_stress: 15600.0
+  tensile: 15600.0
+  young: 300000.0
+centre: {force: 35.0, gain: 0.0004, vmax: 0.004, r_min: 0.026, com_tol: 0.001, t_min: 2.0, t_max: 20.0, stop: ecc, runout_tol: 0.001}
+cone: {height: 0.050, force: 15.0}
+open: {floor: 0.010, r_hole: 0.025, force: 20.0, widen_force: 20.0}
+pull:
+  force_n: [10.0, 7.0]  # used only with pull.control force; under the default gap control the floors set the wall
+  rise: 0.004  # 2.7 mm per turn at 90 rpm; 8 mm/s left ridges 0.72 mm rms along the height, 4 mm/s 0.54 mm
+  rise_top: 0.10
+  gap_min_mm: [9.0, 6.0, 4.0]  # gap floor per pull: 9 mm on the 17 mm opened wall (5 mm tore it), then 6 and 4 mm (walls 12, 9, 8 mm)
+  release_zone: 0.020  # gap control: no lost-contact abort within 20 mm of the rim (release_open would open the gap here); force control: set-point falls to 20 %
+rim: {force: 3.0, max_press: 0.003}

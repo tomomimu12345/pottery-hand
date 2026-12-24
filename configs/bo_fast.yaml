@@ -1,0 +1,7 @@
+# Fast-resolution restarts from the opened lump of a fast force-controlled episode (out/bo/start_opened.npz), then
+# pull 1, rim, pull 2, rim. Used by the resolution check; the BO itself runs at full resolution (configs/bo_full.yaml).
+base: fast.yaml
+name: bo_fast
+clay: {start: snapshot, snapshot: out/bo/start_opened.npz, snapshot_key: opened}
+sequence: [pull, rim, pull, rim]
+output: {render: false, snap_every: 0}

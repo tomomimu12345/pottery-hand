@@ -1,0 +1,4 @@
+# Fast setting for many evaluations (e.g. Bayesian optimisation): same episode, 2.5 mm particles, 5 mm grid.
+base: full.yaml
+name: fast
+clay: {spacing: 0.0025, voxel: 0.005}

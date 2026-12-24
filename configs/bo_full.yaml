@@ -1,0 +1,8 @@
+# Bayesian optimisation evaluations and the resolution check at full resolution: restart from the opened lump of a
+# full-resolution run that stops after the opening (out/full_finish (tactile_wrist, runout centring stop), saved as out/bo/start_opened_full_v3.npz),
+# then pull 1, rim, pull 2, rim.
+base: full.yaml
+name: bo_full
+clay: {start: snapshot, snapshot: out/bo/start_opened_full_v3.npz, snapshot_key: opened}
+sequence: [pull, rim, pull, rim]
+output: {render: false, snap_every: 0}

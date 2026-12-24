@@ -1,0 +1,8 @@
+# The gap BO (bo.SPACE, results/bo_gap3/): restart from the opened lump of the medium episode with the defaults of
+# 12-17 (out/diag/medium_defaults1217, saved as out/bo/start_opened_medium_gap.npz by run_bo.py --res medium_gap),
+# then three pull + rim pairs and the finishing cuts, so the off-centre test sees the trimmed pot.
+base: medium.yaml
+name: bo_medium_gap
+clay: {start: snapshot, snapshot: out/bo/start_opened_medium_gap.npz, snapshot_key: opened}
+sequence: [pull, rim, pull, rim, pull, rim, finish]
+output: {render: false, snap_every: 0}

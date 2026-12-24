@@ -1,0 +1,9 @@
+# generated outputs (regenerate with the scripts)
+out/
+logs/
+__pycache__/
+*.pyc
+.venv/
+*.npz
+results/
+*_frames/

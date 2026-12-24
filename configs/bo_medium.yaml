@@ -1,0 +1,7 @@
+# Bayesian optimisation evaluations at medium resolution: restart from the opened lump of the medium episode, then
+# pull 1, rim, pull 2, rim. run_bo.py --res medium writes the start snapshot out/bo/start_opened_medium.npz once.
+base: medium.yaml
+name: bo_medium
+clay: {start: snapshot, snapshot: out/bo/start_opened_medium.npz, snapshot_key: opened}
+sequence: [pull, rim, pull, rim]
+output: {render: false, snap_every: 0}
