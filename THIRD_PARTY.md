@@ -11,10 +11,10 @@ Libraries used but not included:
 | Library | Use | License |
 |---|---|---|
 | Newton 1.9.0 (Linux Foundation project; NVIDIA, Google DeepMind, Disney Research) | MJCF loading, kinematics, implicit MPM solver | Apache-2.0 |
-| MuJoCo Warp 4.1.0 | installed as a Newton dependency | Apache-2.0 |
 | NVIDIA Warp 1.20.1 | GPU kernels, marching cubes | Apache-2.0 |
 | NumPy, SciPy, Matplotlib | arrays, rotations, connected components, Sobol points, images | BSD-style |
 | scikit-learn 1.10.0 | Gaussian-process regressor and classifier for the Bayesian optimisation | BSD-3-Clause |
 | trimesh | surface smoothing for rendering | MIT |
+| pyglet | OpenGL window for the headless renderer | BSD-3-Clause |
 | PyYAML | parameter files | MIT |
 | FFmpeg (command line) | video encoding | LGPL/GPL |

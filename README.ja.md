@@ -49,7 +49,7 @@ Physical AI 応用2講座の最終課題である。
 ## 必要なもの
 
 - CUDA ドライバの入った NVIDIA の GPU。本課題では WSL2（Ubuntu）上で RTX 5070 Laptop GPU（8 GB、ドライバ 591.86）を使い、最終の1回に約3時間かかった。
-- [uv](https://docs.astral.sh/uv/)。`pyproject.toml` と `uv.lock` に従って、Python 3.12 と版を固定したパッケージ（Newton 1.9.0、NVIDIA Warp 1.20.1、NumPy、SciPy、Matplotlib、trimesh、PyYAML、scikit-learn）を入れる。
+- [uv](https://docs.astral.sh/uv/)。`pyproject.toml` と `uv.lock` に従って、Python 3.12 と版を固定したパッケージ（Newton 1.9.0、NVIDIA Warp 1.20.1、NumPy、SciPy、Matplotlib、trimesh、PyYAML、scikit-learn、pyglet）を入れる。
 - 動画の描画に使う、パスの通った `ffmpeg`。
 
 ## インストール
@@ -82,8 +82,10 @@ uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_ea
     --out out/transfer/e008_knead_easerim_off5_full > logs/e008_knead_easerim_off5_full.log 2>&1
 uv run python scripts/run/summarize_episode.py out/transfer/e008_knead_easerim_axis_full   # 結果の表の数値
 
-# 粗い解像度での短い確認。設定はコマンドラインからも変えられる
-uv run python -u scripts/run/run_episode.py --config configs/fast.yaml --out out/fast --set pull.rise=0.006
+# 中間の解像度（粒子 41,173 個、2〜3 時間）での最終の手順の短い確認。粒子の間隔をコマンドラインから変える
+uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_axis_full.json \
+    --out out/check_medium --set clay.spacing=0.00175 clay.voxel=0.0035 > logs/check_medium.log 2>&1
+uv run python scripts/run/summarize_episode.py out/check_medium
 ```
 
 すべてのパラメータとその既定値は `src/pottery_hand/config.py` にある。
@@ -112,7 +114,7 @@ uv run python -u scripts/run/run_bo.py --res medium_gap --n-sobol 5 --n-total 15
 | `src/pottery_hand/sim/` | 場面を作る。`scene.py`（ろくろ、粘土、道具、ソルバ）、`hands.py`（Shadow Hand の読み込み、運動学、配置）、`geometry.py`（四元数と形状のサンプル）、`separation.py`（手どうし、手とろくろの隙間） |
 | `src/pottery_hand/control/` | 手を動かす。`phases.py`（力で制御する土殺し、芯出し、円錐、穴あけ、引き上げ、縁押さえ）、`phases_position.py`（前の版の決め打ちの経路）、`timeline.py`（動きの区間とアドミッタンス制御） |
 | `src/pottery_hand/evaluation/` | 器を評価する。`metrics.py`（形と失敗の指標）、`bo.py`（探索範囲、目的関数、ガウス過程と点の選択） |
-| `configs/` | `full.yaml`（本番の1回分）、`medium.yaml` と `fast.yaml`（粗い粒子）、`bo_*.yaml`（ベイズ最適化の再開）、`final/`（最終の回の設定） |
+| `configs/` | `full.yaml`（本番の1回分）、`medium.yaml` と `fast.yaml`（開発用の粗い粒子。`fast.yaml` は粗すぎて器が最後までできない）、`bo_*.yaml`（ベイズ最適化の再開）、`final/`（最終の回の設定） |
 | `scripts/run/` | 1回分やベイズ最適化の実行、描画、要約と指標の再計算 |
 | `third_party/shadow_hand/` | MuJoCo Menagerie の Shadow Hand のモデル（変更なし） |
 

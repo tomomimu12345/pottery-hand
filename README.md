@@ -61,7 +61,7 @@ peeled skin off the wall in a pull and more than 1 % of the clay was lost, so th
 - An NVIDIA GPU with a CUDA driver. The runs here used an RTX 5070 Laptop GPU (8 GB, driver 591.86) under WSL2
   (Ubuntu). Each final episode took about 3 h.
 - [uv](https://docs.astral.sh/uv/), which installs Python 3.12 and the pinned packages (Newton 1.9.0, NVIDIA
-  Warp 1.20.1, NumPy, SciPy, Matplotlib, trimesh, PyYAML, scikit-learn) from `pyproject.toml` and `uv.lock`.
+  Warp 1.20.1, NumPy, SciPy, Matplotlib, trimesh, PyYAML, scikit-learn, pyglet) from `pyproject.toml` and `uv.lock`.
 - `ffmpeg` on the path, for the rendered videos.
 
 ## Installation
@@ -94,8 +94,11 @@ uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_ea
     --out out/transfer/e008_knead_easerim_off5_full > logs/e008_knead_easerim_off5_full.log 2>&1
 uv run python scripts/run/summarize_episode.py out/transfer/e008_knead_easerim_axis_full   # the numbers in the results table
 
-# a quick check at coarse resolution, with overrides from the command line
-uv run python -u scripts/run/run_episode.py --config configs/fast.yaml --out out/fast --set pull.rise=0.006
+# a shorter check of the final procedure at medium resolution (41,173 particles, 2 to 3 h),
+# with the particle spacing overridden from the command line
+uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_axis_full.json \
+    --out out/check_medium --set clay.spacing=0.00175 clay.voxel=0.0035 > logs/check_medium.log 2>&1
+uv run python scripts/run/summarize_episode.py out/check_medium
 ```
 
 Every parameter and its default is in `src/pottery_hand/config.py`. A YAML file may name a `base:` file and
@@ -125,7 +128,7 @@ Evaluations are appended to `results/bo_gap3/evals.csv`, and a restart continues
 | `src/pottery_hand/sim/` | building the scene: `scene.py` (wheel, clay, tools, solver), `hands.py` (Shadow Hand loading, kinematics, placement), `geometry.py` (quaternions and shape samples), `separation.py` (hand-hand and hand-wheel clearance) |
 | `src/pottery_hand/control/` | moving the hands: `phases.py` (force-controlled knead, centring, coning, opening, pulls, rim), `phases_position.py` (the earlier scripted paths), `timeline.py` (motion segments and the admittance controllers) |
 | `src/pottery_hand/evaluation/` | judging the pot: `metrics.py` (shape and failure measures), `bo.py` (search spaces, objective, GP and choice) |
-| `configs/` | `full.yaml` (main episode), `medium.yaml` and `fast.yaml` (coarser particles), `bo_*.yaml` (BO restarts), `final/` (the resolved configurations of the final runs) |
+| `configs/` | `full.yaml` (main episode), `medium.yaml` and `fast.yaml` (coarser particles, for development; `fast.yaml` is too coarse to finish the pot), `bo_*.yaml` (BO restarts), `final/` (the resolved configurations of the final runs) |
 | `scripts/run/` | run an episode or the BO, render episodes and turntables, summarise and recompute metrics |
 | `third_party/shadow_hand/` | the MuJoCo Menagerie Shadow Hand model, unchanged |
 
