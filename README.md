@@ -58,10 +58,27 @@ peeled skin off the wall in a pull and more than 1 % of the clay was lost, so th
 
 ## Requirements
 
-- An NVIDIA GPU. The runs here used an RTX 5070 Laptop GPU (8 GB). Each final episode took about 3 h.
-- Python 3.12 with Newton 1.9.0 (`newton==1.9.0`) and NVIDIA Warp 1.20.1.
-- scipy, matplotlib, trimesh, pyyaml and scikit-learn (for the BO).
-- `ffmpeg` on the path.
+- An NVIDIA GPU with a CUDA driver. The runs here used an RTX 5070 Laptop GPU (8 GB, driver 591.86) under WSL2
+  (Ubuntu). Each final episode took about 3 h.
+- [uv](https://docs.astral.sh/uv/), which installs Python 3.12 and the pinned packages (Newton 1.9.0, NVIDIA
+  Warp 1.20.1, NumPy, SciPy, Matplotlib, trimesh, PyYAML, scikit-learn) from `pyproject.toml` and `uv.lock`.
+- `ffmpeg` on the path, for the rendered videos.
+
+## Installation
+
+```bash
+# install uv if it is not there yet (see the uv documentation for other methods)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# ffmpeg, e.g. on Ubuntu
+sudo apt install ffmpeg
+
+git clone https://github.com/tomomimu12345/pottery-hand.git
+cd pottery-hand
+uv sync                      # creates .venv with Python 3.12 and the locked packages
+uv run python -c "import warp as wp; wp.init(); print(wp.get_cuda_devices())"   # the GPU must be listed
+```
+
+All commands below are run from the repository root with `uv run`, which uses that environment.
 
 ## Running an episode
 
@@ -71,14 +88,14 @@ frame), particle snapshots and a rendered video into its output folder.
 ```bash
 mkdir -p logs
 # the two final episodes (the chosen BO point with the knead), lump on the axis and 5 mm off it
-python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_axis_full.json \
+uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_axis_full.json \
     --out out/transfer/e008_knead_easerim_axis_full > logs/e008_knead_easerim_axis_full.log 2>&1
-python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_off5_full.json \
+uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_off5_full.json \
     --out out/transfer/e008_knead_easerim_off5_full > logs/e008_knead_easerim_off5_full.log 2>&1
-python scripts/run/summarize_episode.py out/transfer/e008_knead_easerim_axis_full   # the numbers in the results table
+uv run python scripts/run/summarize_episode.py out/transfer/e008_knead_easerim_axis_full   # the numbers in the results table
 
 # a quick check at coarse resolution, with overrides from the command line
-python -u scripts/run/run_episode.py --config configs/fast.yaml --out out/fast --set pull.rise=0.006
+uv run python -u scripts/run/run_episode.py --config configs/fast.yaml --out out/fast --set pull.rise=0.006
 ```
 
 Every parameter and its default is in `src/pottery_hand/config.py`. A YAML file may name a `base:` file and
@@ -93,9 +110,9 @@ lump from `out/diag/medium_defaults1217/marks.npz`, so run a medium episode ther
 a lump 5 mm off the axis.
 
 ```bash
-python -u scripts/run/run_episode.py --config configs/medium.yaml --out out/diag/medium_defaults1217 \
+uv run python -u scripts/run/run_episode.py --config configs/medium.yaml --out out/diag/medium_defaults1217 \
     --set clay.offset=0.005 --no-render
-python -u scripts/run/run_bo.py --res medium_gap --n-sobol 5 --n-total 15 > logs/bo_gap3.log 2>&1
+uv run python -u scripts/run/run_bo.py --res medium_gap --n-sobol 5 --n-total 15 > logs/bo_gap3.log 2>&1
 ```
 
 Evaluations are appended to `results/bo_gap3/evals.csv`, and a restart continues after the last finished row.

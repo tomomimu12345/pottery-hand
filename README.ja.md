@@ -48,10 +48,25 @@ Physical AI 応用2講座の最終課題である。
 
 ## 必要なもの
 
-- NVIDIA の GPU。本課題では RTX 5070 Laptop GPU（8 GB）を使い、最終の1回に約3時間かかった。
-- Python 3.12 と Newton 1.9.0（`newton==1.9.0`）、NVIDIA Warp 1.20.1。
-- scipy、matplotlib、trimesh、pyyaml、scikit-learn（ベイズ最適化）。
-- パスの通った `ffmpeg`。
+- CUDA ドライバの入った NVIDIA の GPU。本課題では WSL2（Ubuntu）上で RTX 5070 Laptop GPU（8 GB、ドライバ 591.86）を使い、最終の1回に約3時間かかった。
+- [uv](https://docs.astral.sh/uv/)。`pyproject.toml` と `uv.lock` に従って、Python 3.12 と版を固定したパッケージ（Newton 1.9.0、NVIDIA Warp 1.20.1、NumPy、SciPy、Matplotlib、trimesh、PyYAML、scikit-learn）を入れる。
+- 動画の描画に使う、パスの通った `ffmpeg`。
+
+## インストール
+
+```bash
+# uv がなければ入れる（ほかの入れ方は uv の説明書を参照）
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# ffmpeg（Ubuntu の例）
+sudo apt install ffmpeg
+
+git clone https://github.com/tomomimu12345/pottery-hand.git
+cd pottery-hand
+uv sync                      # Python 3.12 と固定した版のパッケージで .venv を作る
+uv run python -c "import warp as wp; wp.init(); print(wp.get_cuda_devices())"   # GPU が表示されることを確かめる
+```
+
+以下のコマンドはすべて、リポジトリの一番上で `uv run` を付けて実行する。`uv run` は上で作った環境を使う。
 
 ## 1回分を計算する
 
@@ -61,14 +76,14 @@ Physical AI 応用2講座の最終課題である。
 ```bash
 mkdir -p logs
 # 最終の2回（ベイズ最適化で選んだ点に土殺しを加えた手順）。軸の上と、軸から 5 mm ずらした場合
-python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_axis_full.json \
+uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_axis_full.json \
     --out out/transfer/e008_knead_easerim_axis_full > logs/e008_knead_easerim_axis_full.log 2>&1
-python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_off5_full.json \
+uv run python -u scripts/run/run_episode.py --config configs/final/e008_knead_easerim_off5_full.json \
     --out out/transfer/e008_knead_easerim_off5_full > logs/e008_knead_easerim_off5_full.log 2>&1
-python scripts/run/summarize_episode.py out/transfer/e008_knead_easerim_axis_full   # 結果の表の数値
+uv run python scripts/run/summarize_episode.py out/transfer/e008_knead_easerim_axis_full   # 結果の表の数値
 
 # 粗い解像度での短い確認。設定はコマンドラインからも変えられる
-python -u scripts/run/run_episode.py --config configs/fast.yaml --out out/fast --set pull.rise=0.006
+uv run python -u scripts/run/run_episode.py --config configs/fast.yaml --out out/fast --set pull.rise=0.006
 ```
 
 すべてのパラメータとその既定値は `src/pottery_hand/config.py` にある。
@@ -82,9 +97,9 @@ YAML ファイルは `base:` で別のファイルを指定して一部だけを
 公開した探索では、軸から 5 mm ずらして置いた塊を使った。
 
 ```bash
-python -u scripts/run/run_episode.py --config configs/medium.yaml --out out/diag/medium_defaults1217 \
+uv run python -u scripts/run/run_episode.py --config configs/medium.yaml --out out/diag/medium_defaults1217 \
     --set clay.offset=0.005 --no-render
-python -u scripts/run/run_bo.py --res medium_gap --n-sobol 5 --n-total 15 > logs/bo_gap3.log 2>&1
+uv run python -u scripts/run/run_bo.py --res medium_gap --n-sobol 5 --n-total 15 > logs/bo_gap3.log 2>&1
 ```
 
 評価の結果は `results/bo_gap3/evals.csv` に追記され、途中で止めても最後に終わった行の次から再開する。

@@ -1,0 +1,20 @@
+[project]
+name = "pottery-hand"
+version = "1.0.0"
+description = "Two Shadow Hands throw a clay pot on a potter's wheel in Newton MPM"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "newton==1.9.0",
+    "warp-lang==1.20.1",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "trimesh",
+    "pyyaml",
+    "scikit-learn",
+]
+
+[tool.uv]
+package = false
